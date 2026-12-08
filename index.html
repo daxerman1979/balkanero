@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DAX Apps – Download Android Applications</title>
+  <title>DAX Apps – Android Applications</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
     :root {
@@ -55,6 +55,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 34px;
     }
     .brand {
@@ -121,6 +123,36 @@
       color: var(--mut);
       margin-top: 2px;
     }
+
+    /* Language Switcher */
+    .lang-bar {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      padding: 4px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      color: var(--mut);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .lang-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .lang-btn.active {
+      background: linear-gradient(90deg, var(--a), var(--b));
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(124, 92, 255, 0.45);
+    }
+
     .hero {
       text-align: center;
       margin-bottom: 36px;
@@ -168,7 +200,7 @@
     .hero p {
       color: var(--mut);
       font-size: clamp(14px, 2.5vw, 17px);
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto;
     }
     .grid {
@@ -282,14 +314,8 @@
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
     @keyframes shotReveal {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(16px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .shot-item::after {
       content: "";
@@ -305,9 +331,7 @@
       border-color: var(--b);
       box-shadow: 0 10px 24px rgba(0, 212, 255, 0.28);
     }
-    .shot-item:hover::after {
-      transform: translateX(120%);
-    }
+    .shot-item:hover::after { transform: translateX(120%); }
     .shot-item img {
       height: 100%;
       width: auto;
@@ -414,7 +438,6 @@
       line-height: 1.6;
     }
 
-    /* Animated Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -430,10 +453,7 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
-    .lightbox.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
     .lightbox img {
       max-width: 92vw;
       max-height: 85vh;
@@ -444,13 +464,8 @@
       transform: scale(0.92);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
-    .lightbox.open img {
-      transform: scale(1);
-    }
-    .lightbox img.switching {
-      opacity: 0.25;
-      transform: scale(0.95);
-    }
+    .lightbox.open img { transform: scale(1); }
+    .lightbox img.switching { opacity: 0.25; transform: scale(0.95); }
     .lb-close, .lb-prev, .lb-next {
       position: fixed;
       background: rgba(255, 255, 255, 0.12);
@@ -483,9 +498,10 @@
     }
     @media (max-width: 540px) {
       .wrap { padding: 18px 14px 36px; }
-      nav { margin-bottom: 24px; }
-      .dax-emblem { width: 40px; height: 40px; border-radius: 11px; }
-      .brand-title { font-size: 17px; }
+      nav { margin-bottom: 22px; }
+      .dax-emblem { width: 38px; height: 38px; border-radius: 10px; }
+      .brand-title { font-size: 16px; }
+      .lang-btn { padding: 4px 6px; font-size: 10.5px; }
       .hero { margin-bottom: 24px; }
       .card { padding: 16px; border-radius: 18px; }
       .icon-img { width: 48px; height: 48px; border-radius: 13px; }
@@ -514,33 +530,39 @@
         </div>
         <div class="brand-text">
           <span class="brand-title">DAX</span>
-          <span class="brand-sub">Apps</span>
+          <span class="brand-sub" id="brandSub">Apps</span>
         </div>
       </a>
+
+      <div class="lang-bar" id="langBar" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="sr" onclick="setLang('sr')">SR</button>
+        <button type="button" class="lang-btn" data-lang="hr" onclick="setLang('hr')">HR</button>
+        <button type="button" class="lang-btn" data-lang="bg" onclick="setLang('bg')">BG</button>
+        <button type="button" class="lang-btn" data-lang="sq" onclick="setLang('sq')">SQ</button>
+        <button type="button" class="lang-btn" data-lang="ro" onclick="setLang('ro')">RO</button>
+      </div>
     </nav>
 
     <section class="hero">
       <div class="hero-pill">
         <span class="hero-dot"></span>
-        <span>OFFICIAL APK HUB</span>
+        <span id="heroPill">OFFICIAL APK HUB</span>
       </div>
-      <h1>Download my <span class="grad">Android apps</span></h1>
-      <p>Fast, free, and directly on your phone.</p>
+      <h1 id="heroTitle">Download my <span class="grad">Android apps</span></h1>
+      <p id="heroSub">Fast, free, and directly on your phone.</p>
     </section>
 
     <div class="grid" id="grid">
-      <div class="empty">Loading applications…</div>
+      <div class="empty" id="loadingTxt">Loading applications…</div>
     </div>
 
     <div class="official">
       <div class="sh">🛡️</div>
-      <p><b>Official releases are only available on this page</b> (<code>daxerman1979.github.io</code>). <span class="no">Do not download APKs from other websites, groups, or messages — they may be modified and unsafe.</span></p>
+      <p id="officialTxt"></p>
     </div>
 
-    <p class="note">
-      📲 After downloading, open the file and allow “Install from unknown sources” when prompted.<br>
-      🔐 Want to verify the file? Compare the SHA-256 checksum on the card with the file you downloaded.
-    </p>
+    <p class="note" id="noteTxt"></p>
   </div>
 
   <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLb()">
@@ -553,21 +575,148 @@
 
   <script>
     const OWNER = "daxerman1979", REPO = "balkanero";
-    const size = b => b > 1e9 ? (b / 1e9).toFixed(2) + ' GB' : (b / 1e6).toFixed(1) + ' MB';
-    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
+    const DEFAULT_LANG = "en";
+
+    const I18N = {
+      en: {
+        locale: 'en-US',
+        brandSub: 'Apps',
+        pill: 'OFFICIAL APK HUB',
+        h1: 'Download my <span class="grad">Android apps</span>',
+        sub: 'Fast, free, and directly on your phone.',
+        loading: 'Loading applications…',
+        empty: 'No published apps yet.',
+        err: 'Unable to load apps.',
+        download: 'Download APK',
+        soonBadge: 'SOON',
+        inDev: 'In development',
+        comingChip: 'Coming soon',
+        notAvail: 'Not available yet',
+        shaSummary: 'SHA-256 checksum',
+        copy: 'Copy',
+        copied: 'Copied ✓',
+        official: `<b>Official releases are only available on this page</b> (<code>${OWNER}.github.io</code>). <span class="no">Do not download APKs from other websites, groups, or messages — they may be modified and unsafe.</span>`,
+        note: '📲 After downloading, open the file and allow “Install from unknown sources” when prompted.<br>🔐 Want to verify the file? Compare the SHA-256 checksum on the card with the file you downloaded.'
+      },
+      sr: {
+        locale: 'sr-RS',
+        brandSub: 'Aplikacije',
+        pill: 'ZVANIČNI APK CENTAR',
+        h1: 'Preuzmi moje <span class="grad">Android aplikacije</span>',
+        sub: 'Brzo, besplatno i direktno na tvoj telefon.',
+        loading: 'Učitavanje aplikacija…',
+        empty: 'Još nema objavljenih aplikacija.',
+        err: 'Ne mogu da učitam aplikacije.',
+        download: 'Preuzmi APK',
+        soonBadge: 'USKORO',
+        inDev: 'U izradi',
+        comingChip: 'Uskoro dostupno',
+        notAvail: 'Nije dostupno',
+        shaSummary: 'SHA-256 otisak',
+        copy: 'Kopiraj',
+        copied: 'Kopirano ✓',
+        official: `<b>Original je samo sa ove stranice</b> (<code>${OWNER}.github.io</code>). <span class="no">Ne skidaj APK sa drugih sajtova, grupa ili iz poruka – može biti izmenjen i opasan.</span>`,
+        note: '📲 Nakon preuzimanja otvori fajl i dozvoli „Instalaciju iz nepoznatih izvora“ kad te telefon pita.<br>🔐 Želiš da proveriš fajl? Uporedi SHA-256 otisak na kartici sa otiskom fajla koji si skinuo.'
+      },
+      hr: {
+        locale: 'hr-HR',
+        brandSub: 'Aplikacije',
+        pill: 'SLUŽBENI APK CENTAR',
+        h1: 'Preuzmi moje <span class="grad">Android aplikacije</span>',
+        sub: 'Brzo, besplatno i izravno na tvoj telefon.',
+        loading: 'Učitavanje aplikacija…',
+        empty: 'Još nema objavljenih aplikacija.',
+        err: 'Nije moguće učitati aplikacije.',
+        download: 'Preuzmi APK',
+        soonBadge: 'USKORO',
+        inDev: 'U izradi',
+        comingChip: 'Uskoro dostupno',
+        notAvail: 'Nije dostupno',
+        shaSummary: 'SHA-256 otisak',
+        copy: 'Kopiraj',
+        copied: 'Kopirano ✓',
+        official: `<b>Original je samo s ove stranice</b> (<code>${OWNER}.github.io</code>). <span class="no">Ne preuzimaj APK s drugih stranica, grupa ili iz poruka – može biti izmijenjen i opasan.</span>`,
+        note: '📲 Nakon preuzimanja otvori datoteku i dopusti „Instalaciju iz nepoznatih izvora“ kad te telefon pita.<br>🔐 Želiš provjeriti datoteku? Usporedi SHA-256 otisak na kartici s otiskom datoteke koju si preuzeo.'
+      },
+      bg: {
+        locale: 'bg-BG',
+        brandSub: 'Приложения',
+        pill: 'ОФИЦИАЛЕН APK ЦЕНТЪР',
+        h1: 'Изтегли моите <span class="grad">Android приложения</span>',
+        sub: 'Бързо, безплатно и директно на твоя телефон.',
+        loading: 'Зареждане на приложенията…',
+        empty: 'Все още няма публикувани приложения.',
+        err: 'Неуспешно зареждане на приложенията.',
+        download: 'Изтегли APK',
+        soonBadge: 'СКОРО',
+        inDev: 'В разработка',
+        comingChip: 'Очаквайте скоро',
+        notAvail: 'Все още не е налично',
+        shaSummary: 'SHA-256 контролна сума',
+        copy: 'Копирай',
+        copied: 'Копирано ✓',
+        official: `<b>Официалните версии са само на тази страница</b> (<code>${OWNER}.github.io</code>). <span class="no">Не изтегляйте APK от други сайтове, групи или съобщения – може да са променени и опасни.</span>`,
+        note: '📲 След изтегляне отворете файла и разрешете „Инсталиране от неизвестни източници“, когато телефонът ви попита.<br>🔐 Искате да проверите файла? Сравнете SHA-256 отпечатъка на картата с изтегления файл.'
+      },
+      sq: {
+        locale: 'sq-AL',
+        brandSub: 'Aplikacione',
+        pill: 'QENDRA ZYRTARE APK',
+        h1: 'Shkarko <span class="grad">aplikacionet e mia Android</span>',
+        sub: 'Shpejt, falas dhe direkt në telefonin tënd.',
+        loading: 'Po ngarkohen aplikacionet…',
+        empty: 'Nuk ka ende aplikacione të publikuara.',
+        err: 'Nuk mund të ngarkohen aplikacionet.',
+        download: 'Shkarko APK',
+        soonBadge: 'SË SHPEJTI',
+        inDev: 'Në zhvillim',
+        comingChip: 'Së shpejti',
+        notAvail: 'Ende i padisponueshëm',
+        shaSummary: 'Gjurma SHA-256',
+        copy: 'Kopjo',
+        copied: 'U kopjua ✓',
+        official: `<b>Versionet zyrtare gjenden vetëm në këtë faqe</b> (<code>${OWNER}.github.io</code>). <span class="no">Mos shkarkoni APK nga faqe të tjera, grupe apo mesazhe – mund të jenë të modifikuara dhe të rrezikshme.</span>`,
+        note: '📲 Pas shkarkimit, hapni skedarin dhe lejoni “Instalimin nga burime të panjohura” kur t’ju kërkohet.<br>🔐 Dëshironi të verifikoni skedarin? Krahasoni gjurmën SHA-256 në kartë me skedarin që keni shkarkuar.'
+      },
+      ro: {
+        locale: 'ro-RO',
+        brandSub: 'Aplicații',
+        pill: 'CENTRU OFICIAL APK',
+        h1: 'Descarcă <span class="grad">aplicațiile mele Android</span>',
+        sub: 'Rapid, gratuit și direct pe telefonul tău.',
+        loading: 'Se încarcă aplicațiile…',
+        empty: 'Nu există încă aplicații publicate.',
+        err: 'Nu se pot încărca aplicațiile.',
+        download: 'Descarcă APK',
+        soonBadge: 'ÎN CURÂND',
+        inDev: 'În dezvoltare',
+        comingChip: 'Disponibil în curând',
+        notAvail: 'Indisponibil momentan',
+        shaSummary: 'Amprentă SHA-256',
+        copy: 'Copiază',
+        copied: 'Copiat ✓',
+        official: `<b>Versiunile oficiale sunt disponibile doar pe această pagină</b> (<code>${OWNER}.github.io</code>). <span class="no">Nu descărca fișiere APK de pe alte site-uri, grupuri sau mesaje – pot fi modificate și periculoase.</span>`,
+        note: '📲 După descărcare, deschide fișierul și permite „Instalarea din surse necunoscute” când telefonul îți cere.<br>🔐 Vrei să verifici fișierul? Compară amprenta SHA-256 de pe card cu cea a fișierului descărcat.'
+      }
+    };
 
     const APPS = {
   "balkanero": {
     "icon": "logo.png",
-    "desc": "Everything for the Balkans in one place: radio stations and music, maps and navigation, travel tips, flights, and travel documents.",
+    "desc": {
+      "en": "Everything for the Balkans in one place: radio stations and music, live border crossing wait times, travel tips, flights, and travel documents.",
+      "sr": "Sve za Balkan na jednom mestu: radio stanice i muzika, pregled zadržavanja na graničnim prelazima uživo, saveti za putovanja, letovi i dokumenti za put.",
+      "hr": "Sve za Balkan na jednom mjestu: radio postaje i glazba, pregled zadržavanja na graničnim prijelazima uživo, savjeti za putovanja, letovi i putni dokumenti.",
+      "bg": "Всичко за Балканите на едно място: радиостанции и музика, време на изчакване на граничните пунктове на живо, съвети за пътуване, полети и документи за пътуване.",
+      "sq": "Gjithçka për Ballkanin në një vend: radio stacione dhe muzikë, koha e pritjes në pikat kufitare drejtpërdrejt, këshilla udhëtimi, fluturime dhe dokumente udhëtimi.",
+      "ro": "Totul pentru Balcani într-un singur loc: posturi de radio și muzică, timpi de așteptare la punctele de trecere a frontierei în timp real, sfaturi de călătorie, zboruri și documente de călătorie."
+    },
     "shots": [
       "Screenshot_20261208_182421.jpg",
       "Screenshot_20261208_182442.jpg",
-      "Screenshot_20261208_182502.jpg",
       "Screenshot_20261208_182522.jpg",
       "Screenshot_20261208_182539.jpg",
+      "Screenshot_20261208_182502.jpg",
       "Screenshot_20261208_182555.jpg",
       "Screenshot_20261208_182606.jpg"
     ]
@@ -577,10 +726,46 @@
   {
     "name": "Car Scanner",
     "icon": "dcs icon.png",
-    "desc": "Connect your phone to your car via an OBD adapter, read vehicle fault codes, and see what they mean.",
-    "shots": []
+    "desc": {
+      "en": "Connect your phone to your car via an OBD adapter, read vehicle fault codes, and see what they mean.",
+      "sr": "Povežeš telefon sa autom preko OBD adaptera, pročitaš kodove grešaka vozila i vidiš šta znače.",
+      "hr": "Povežeš telefon s autom putem OBD adaptera, očitaš kodove grešaka vozila i vidiš što znače.",
+      "bg": "Свържете телефона си с автомобила чрез OBD адаптер, прочетете кодовете за грешки и вижте какво означават.",
+      "sq": "Lidhni telefonin me makinën përmes një përshtatësi OBD, lexoni kodet e gabimeve të automjetit dhe shihni se çfarë do të thonë.",
+      "ro": "Conectează-ți telefonul la mașină printr-un adaptor OBD, citește codurile de eroare ale vehiculului și vezi ce înseamnă."
+    },
+    "shots": [
+      "Screenshot_20261208_184348_One UI Home.jpg",
+      "Screenshot_20261208_184411.jpg",
+      "Screenshot_20261208_184416.jpg"
+    ]
   }
 ];
+
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem('dax_site_lang');
+        if (saved && I18N[saved]) return saved;
+      } catch (e) {}
+      const navLang = (navigator.language || '').slice(0, 2).toLowerCase();
+      if (navLang === 'bs' || navLang === 'me') return 'sr';
+      return I18N[navLang] ? navLang : DEFAULT_LANG;
+    }
+
+    let curLang = detectInitialLang();
+    let cachedApks = null;
+    let fetchErr = null;
+
+    const size = b => b > 1e9 ? (b / 1e9).toFixed(2) + ' GB' : (b / 1e6).toFixed(1) + ' MB';
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    const getLocalizedDesc = (descObj, fallback = '') => {
+      if (!descObj) return fallback;
+      if (typeof descObj === 'string') return descObj;
+      return descObj[curLang] || descObj.en || Object.values(descObj).find(Boolean) || fallback;
+    };
 
     let lbList = [], lbIdx = 0;
     function openLb(list, idx) {
@@ -626,7 +811,6 @@
       ).join('') + '</div>';
     };
 
-    // Gentle auto-scroll animation for screenshot strips (pauses on hover/touch)
     function initGalleryAutoScroll() {
       document.querySelectorAll('.shots').forEach(strip => {
         if (strip.scrollWidth <= strip.clientWidth) return;
@@ -644,49 +828,68 @@
       });
     }
 
-    async function getApks() {
-      const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`);
-      if (!r.ok) throw new Error('GitHub API error (' + r.status + ')');
-      const rel = await r.json(), out = [];
-      for (const x of rel) {
-        if (x.draft) continue;
-        for (const a of x.assets || []) {
-          if (/\.apk$/i.test(a.name)) out.push({ rel: x, a });
-        }
-      }
-      return out;
-    }
-
-    const sha = a => {
+    const sha = (a, t) => {
       const h = (a.digest || '').replace(/^sha256:/, '');
       return /^[a-f0-9]{64}$/i.test(h)
-        ? `<details class="sha"><summary>SHA-256 checksum</summary><code>${h}</code><button type="button" onclick="navigator.clipboard.writeText('${h}');this.textContent='Copied ✓'">Copy</button></details>`
+        ? `<details class="sha"><summary>${t.shaSummary}</summary><code>${h}</code><button type="button" onclick="navigator.clipboard.writeText('${h}');this.textContent='${t.copied}'">${t.copy}</button></details>`
         : '';
     };
 
-    const soonHtml = () => SOON.map((x, idx) => `
-      <div class="card coming" style="animation-delay:${(idx + 1) * 70}ms">
-        <div class="card-top">
-          <img class="icon-img" src="${esc(x.icon)}" alt="${esc(x.name)}">
-          <div class="card-title">
-            <h3>${esc(x.name)} <span class="badge">SOON</span></h3>
-            <span class="ver">In development</span>
-          </div>
-        </div>
-        <p class="desc">${esc(x.desc)}</p>
-        ${renderShots(x.shots)}
-        <div class="meta"><span class="chip">Coming soon</span></div>
-        <span class="btn dis">Not available yet</span>
-      </div>`).join('');
+    function setLang(lang) {
+      if (!I18N[lang]) return;
+      curLang = lang;
+      try { localStorage.setItem('dax_site_lang', lang); } catch (e) {}
+      renderAll();
+    }
 
-    getApks().then(list => {
+    function renderAll() {
+      const t = I18N[curLang] || I18N.en;
+      document.documentElement.lang = curLang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === curLang);
+      });
+
+      document.getElementById('brandSub').textContent = t.brandSub;
+      document.getElementById('heroPill').textContent = t.pill;
+      document.getElementById('heroTitle').innerHTML = t.h1;
+      document.getElementById('heroSub').textContent = t.sub;
+      document.getElementById('officialTxt').innerHTML = t.official;
+      document.getElementById('noteTxt').innerHTML = t.note;
+
+      const soonHtml = SOON.map((x, idx) => `
+        <div class="card coming" style="animation-delay:${(idx + 1) * 70}ms">
+          <div class="card-top">
+            <img class="icon-img" src="${esc(x.icon)}" alt="${esc(x.name)}">
+            <div class="card-title">
+              <h3>${esc(x.name)} <span class="badge">${t.soonBadge}</span></h3>
+              <span class="ver">${t.inDev}</span>
+            </div>
+          </div>
+          <p class="desc">${esc(getLocalizedDesc(x.desc))}</p>
+          ${renderShots(x.shots)}
+          <div class="meta"><span class="chip">${t.comingChip}</span></div>
+          <span class="btn dis">${t.notAvail}</span>
+        </div>`).join('');
+
       const g = document.getElementById('grid');
-      const apps = list.map(({ rel, a }, i) => {
+      if (cachedApks === null && !fetchErr) {
+        g.innerHTML = `<div class="empty">${t.loading}</div>`;
+        return;
+      }
+      if (fetchErr) {
+        g.innerHTML = `<div class="empty">${t.err} ${esc(fetchErr)}</div>` + soonHtml;
+        initGalleryAutoScroll();
+        return;
+      }
+
+      const apps = cachedApks.map(({ rel, a }, i) => {
         const name = rel.name || rel.tag_name;
         const key = Object.keys(APPS).find(k => name.toLowerCase().includes(k));
         const cfg = key ? APPS[key] : {};
         const icon = cfg.icon || 'logo.png';
-        const desc = cfg.desc || (rel.body || '').replace(/[#*`>\r\n]+/g, ' ').trim().slice(0, 300);
+        const fallbackBody = (rel.body || '').replace(/[#*`>\r\n]+/g, ' ').trim().slice(0, 300);
+        const desc = getLocalizedDesc(cfg.desc, fallbackBody);
         return `
           <div class="card" style="animation-delay:${i * 70}ms">
             <div class="card-top">
@@ -700,19 +903,35 @@
             ${renderShots(cfg.shots)}
             <div class="meta">
               <span class="chip">${size(a.size)}</span>
-              <span class="chip">${new Date(a.updated_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+              <span class="chip">${new Date(a.updated_at).toLocaleDateString(t.locale, { year: 'numeric', month: 'short', day: 'numeric' })}</span>
             </div>
-            ${sha(a)}
-            <a class="btn" href="${esc(a.browser_download_url)}">Download APK</a>
+            ${sha(a, t)}
+            <a class="btn" href="${esc(a.browser_download_url)}">${t.download}</a>
           </div>`;
       }).join('');
-      const empty = !list.length ? '<div class="empty">No published apps yet.</div>' : '';
-      g.innerHTML = apps + soonHtml() + empty;
+
+      const empty = !cachedApks.length ? `<div class="empty">${t.empty}</div>` : '';
+      g.innerHTML = apps + soonHtml + empty;
       initGalleryAutoScroll();
-    }).catch(e => {
-      document.getElementById('grid').innerHTML = '<div class="empty">Unable to load apps. ' + esc(e.message) + '</div>' + soonHtml();
-      initGalleryAutoScroll();
-    });
+    }
+
+    async function getApks() {
+      const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`);
+      if (!r.ok) throw new Error('GitHub API (' + r.status + ')');
+      const rel = await r.json(), out = [];
+      for (const x of rel) {
+        if (x.draft) continue;
+        for (const a of x.assets || []) {
+          if (/\.apk$/i.test(a.name)) out.push({ rel: x, a });
+        }
+      }
+      return out;
+    }
+
+    renderAll();
+    getApks()
+      .then(list => { cachedApks = list; renderAll(); })
+      .catch(e => { fetchErr = e.message; renderAll(); });
   </script>
 </body>
 </html>
