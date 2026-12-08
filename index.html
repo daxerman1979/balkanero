@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="sr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DAX Aplikacije – preuzmi Android aplikacije</title>
+  <title>DAX Apps – Download Android Applications</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
     :root {
@@ -17,17 +17,8 @@
       --green: #4be3a0;
       --red: #ff9aa6;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background-color: var(--bg);
@@ -36,8 +27,6 @@
       overflow-x: hidden;
       line-height: 1.5;
     }
-
-    /* Pozadinski sjaj */
     .bg-glow {
       position: fixed;
       inset: 0;
@@ -45,8 +34,7 @@
       pointer-events: none;
       z-index: -1;
     }
-    .bg-glow::before,
-    .bg-glow::after {
+    .bg-glow::before, .bg-glow::after {
       content: "";
       position: absolute;
       width: min(500px, 85vw);
@@ -55,33 +43,20 @@
       filter: blur(115px);
       opacity: 0.32;
     }
-    .bg-glow::before {
-      background: var(--a);
-      top: -120px;
-      left: -100px;
-    }
-    .bg-glow::after {
-      background: var(--b);
-      bottom: -150px;
-      right: -100px;
-      opacity: 0.22;
-    }
-
+    .bg-glow::before { background: var(--a); top: -120px; left: -100px; }
+    .bg-glow::after { background: var(--b); bottom: -150px; right: -100px; opacity: 0.22; }
     .wrap {
       width: 100%;
       max-width: 960px;
       margin: 0 auto;
       padding: 24px 16px 48px;
     }
-
-    /* Navigacija i animirani DAX simbol u gornjem levom uglu */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 34px;
     }
-
     .brand {
       display: inline-flex;
       align-items: center;
@@ -90,18 +65,10 @@
       color: var(--txt);
       animation: brandSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
     @keyframes brandSlideIn {
-      0% {
-        opacity: 0;
-        transform: translateX(-18px) scale(0.92);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateX(-18px) scale(0.92); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
     }
-
     .dax-emblem {
       position: relative;
       width: 44px;
@@ -115,43 +82,28 @@
       overflow: hidden;
       flex-shrink: 0;
     }
-
-    /* Kratka svetlosna animacija preko simbola */
     .dax-emblem::after {
       content: "";
       position: absolute;
       inset: -50%;
-      background: linear-gradient(
-        115deg,
-        transparent 35%,
-        rgba(255, 255, 255, 0.45) 50%,
-        transparent 65%
-      );
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
       transform: translateX(-100%);
       animation: shineSweep 2.4s ease-in-out 0.35s 2;
     }
-
     @keyframes shineSweep {
       0% { transform: translateX(-100%); }
       55%, 100% { transform: translateX(100%); }
     }
-
     .dax-emblem svg {
       width: 26px;
       height: 26px;
       animation: pulsePop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
     }
-
     @keyframes pulsePop {
       0% { transform: scale(0.5) rotate(-18deg); opacity: 0; }
       100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
     .brand-title {
       font-weight: 900;
       font-size: 19px;
@@ -169,8 +121,6 @@
       color: var(--mut);
       margin-top: 2px;
     }
-
-    /* Hero sekcija (bez balkanero sličice) */
     .hero {
       text-align: center;
       margin-bottom: 36px;
@@ -202,7 +152,6 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.35; transform: scale(0.75); }
     }
-
     .hero h1 {
       font-size: clamp(26px, 5vw, 48px);
       line-height: 1.15;
@@ -222,15 +171,12 @@
       max-width: 500px;
       margin: 0 auto;
     }
-
-    /* Mreža kartica: 1 kolona na telefonu, 2+ na većim ekranima */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 18px;
       margin-bottom: 22px;
     }
-
     .card {
       background: var(--card);
       border: 1px solid var(--card-border);
@@ -249,19 +195,16 @@
       border-color: rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.035);
     }
-
     @media (hover: hover) {
       .card:not(.coming):hover {
         transform: translateY(-4px);
         border-color: rgba(124, 92, 255, 0.55);
       }
     }
-
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     .card-top {
       display: flex;
       gap: 14px;
@@ -276,9 +219,7 @@
       object-fit: cover;
       box-shadow: 0 6px 20px rgba(124, 92, 255, 0.35);
     }
-    .card-title {
-      min-width: 0;
-    }
+    .card-title { min-width: 0; }
     .card-title h3 {
       font-size: 18px;
       font-weight: 700;
@@ -305,15 +246,37 @@
       color: var(--b);
       border: 1px solid rgba(0, 212, 255, 0.4);
     }
-
     .desc {
       color: var(--mut);
       font-size: 14px;
       line-height: 1.5;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-grow: 1;
     }
-
+    .shots {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(124, 92, 255, 0.5) transparent;
+    }
+    .shots::-webkit-scrollbar { height: 5px; }
+    .shots::-webkit-scrollbar-thumb { background: rgba(124, 92, 255, 0.5); border-radius: 99px; }
+    .shots img {
+      height: 148px;
+      width: auto;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      object-fit: cover;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .shots img:hover { transform: scale(1.03); border-color: var(--b); }
     .meta {
       display: flex;
       gap: 8px;
@@ -328,18 +291,8 @@
       padding: 4px 10px;
       border-radius: 99px;
     }
-
-    /* SHA-256 */
-    .sha {
-      margin-bottom: 14px;
-      font-size: 12px;
-      color: var(--mut);
-    }
-    .sha summary {
-      cursor: pointer;
-      user-select: none;
-      padding: 4px 0;
-    }
+    .sha { margin-bottom: 14px; font-size: 12px; color: var(--mut); }
+    .sha summary { cursor: pointer; user-select: none; padding: 4px 0; }
     .sha code {
       display: block;
       margin-top: 8px;
@@ -363,8 +316,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    /* Dugmad */
     .btn {
       display: block;
       width: 100%;
@@ -381,23 +332,15 @@
       background: linear-gradient(90deg, var(--a), var(--b));
       transition: filter 0.2s, transform 0.1s;
     }
-    .btn:hover {
-      filter: brightness(1.1);
-    }
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn:active { transform: scale(0.98); }
     .btn.dis {
       background: rgba(255, 255, 255, 0.08);
       color: var(--mut);
       border: 1px solid var(--card-border);
       cursor: not-allowed;
     }
-    .btn.dis:hover {
-      filter: none;
-    }
-
-    /* Sigurnosno obaveštenje */
+    .btn.dis:hover { filter: none; }
     .official {
       display: flex;
       gap: 12px;
@@ -407,20 +350,9 @@
       border-radius: 16px;
       padding: 14px 16px;
     }
-    .official .sh {
-      font-size: 22px;
-      line-height: 1.2;
-      flex-shrink: 0;
-    }
-    .official p {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--txt);
-      min-width: 0;
-    }
-    .official b {
-      color: var(--green);
-    }
+    .official .sh { font-size: 22px; line-height: 1.2; flex-shrink: 0; }
+    .official p { font-size: 13px; line-height: 1.5; color: var(--txt); min-width: 0; }
+    .official b { color: var(--green); }
     .official code {
       background: rgba(0, 0, 0, 0.35);
       padding: 2px 6px;
@@ -429,18 +361,13 @@
       word-break: break-all;
       color: #fff;
     }
-    .official .no {
-      color: var(--red);
-      font-weight: 600;
-    }
-
+    .official .no { color: var(--red); font-weight: 600; }
     .empty {
       grid-column: 1 / -1;
       text-align: center;
       color: var(--mut);
       padding: 36px 16px;
     }
-
     .note {
       margin-top: 22px;
       text-align: center;
@@ -448,38 +375,65 @@
       font-size: 12.5px;
       line-height: 1.6;
     }
-
-    /* Prilagođavanje za mobilne telefone */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 14, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      object-fit: contain;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .lb-close:hover, .lb-prev:hover, .lb-next:hover { background: rgba(124, 92, 255, 0.65); }
+    .lb-close { top: 18px; right: 18px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-count {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      color: var(--mut);
+      background: rgba(0, 0, 0, 0.55);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
     @media (max-width: 540px) {
-      .wrap {
-        padding: 18px 14px 36px;
-      }
-      nav {
-        margin-bottom: 24px;
-      }
-      .dax-emblem {
-        width: 40px;
-        height: 40px;
-        border-radius: 11px;
-      }
-      .brand-title {
-        font-size: 17px;
-      }
-      .hero {
-        margin-bottom: 24px;
-      }
-      .card {
-        padding: 16px;
-        border-radius: 18px;
-      }
-      .icon-img {
-        width: 48px;
-        height: 48px;
-        border-radius: 13px;
-      }
-      .official {
-        padding: 13px 14px;
-      }
+      .wrap { padding: 18px 14px 36px; }
+      nav { margin-bottom: 24px; }
+      .dax-emblem { width: 40px; height: 40px; border-radius: 11px; }
+      .brand-title { font-size: 17px; }
+      .hero { margin-bottom: 24px; }
+      .card { padding: 16px; border-radius: 18px; }
+      .icon-img { width: 48px; height: 48px; border-radius: 13px; }
+      .shots img { height: 132px; }
+      .official { padding: 13px 14px; }
     }
   </style>
 </head>
@@ -487,7 +441,7 @@
   <div class="bg-glow"></div>
   <div class="wrap">
     <nav>
-      <a href="./" class="brand" aria-label="DAX Aplikacije">
+      <a href="./" class="brand" aria-label="DAX Apps">
         <div class="dax-emblem">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -503,7 +457,7 @@
         </div>
         <div class="brand-text">
           <span class="brand-title">DAX</span>
-          <span class="brand-sub">Aplikacije</span>
+          <span class="brand-sub">Apps</span>
         </div>
       </a>
     </nav>
@@ -511,37 +465,103 @@
     <section class="hero">
       <div class="hero-pill">
         <span class="hero-dot"></span>
-        <span>ZVANIČNI APK CENTAR</span>
+        <span>OFFICIAL APK HUB</span>
       </div>
-      <h1>Preuzmi moje <span class="grad">Android aplikacije</span></h1>
-      <p>Brzo, besplatno i direktno na tvoj telefon.</p>
+      <h1>Download my <span class="grad">Android apps</span></h1>
+      <p>Fast, free, and directly on your phone.</p>
     </section>
 
     <div class="grid" id="grid">
-      <div class="empty">Učitavanje aplikacija…</div>
+      <div class="empty">Loading applications…</div>
     </div>
 
     <div class="official">
       <div class="sh">🛡️</div>
-      <p><b>Original je samo sa ove stranice</b> (<code>daxerman1979.github.io</code>). <span class="no">Ne skidaj APK sa drugih sajtova, grupa ili iz poruka – može biti izmenjen i opasan.</span></p>
+      <p><b>Official releases are only available on this page</b> (<code>daxerman1979.github.io</code>). <span class="no">Do not download APKs from other websites, groups, or messages — they may be modified and unsafe.</span></p>
     </div>
 
     <p class="note">
-      📲 Nakon preuzimanja otvori fajl i dozvoli „Instalaciju iz nepoznatih izvora“ kad te telefon pita.<br>
-      🔐 Želiš da proveriš fajl? Uporedi SHA-256 otisak na kartici sa otiskom fajla koji si skinuo.
+      📲 After downloading, open the file and allow “Install from unknown sources” when prompted.<br>
+      🔐 Want to verify the file? Compare the SHA-256 checksum on the card with the file you downloaded.
     </p>
   </div>
 
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLb()">
+    <button class="lb-close" type="button" onclick="closeLb()" aria-label="Close">✕</button>
+    <button class="lb-prev" id="lbPrev" type="button" onclick="stepLb(-1)" aria-label="Previous">‹</button>
+    <img id="lbImg" src="" alt="App screenshot">
+    <button class="lb-next" id="lbNext" type="button" onclick="stepLb(1)" aria-label="Next">›</button>
+    <div class="lb-count" id="lbCount"></div>
+  </div>
+
   <script>
-    const OWNER = 'daxerman1979', REPO = 'balkanero';
+    const OWNER = "daxerman1979", REPO = "balkanero";
     const size = b => b > 1e9 ? (b / 1e9).toFixed(2) + ' GB' : (b / 1e6).toFixed(1) + ' MB';
     const esc = s => String(s || '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
 
+    const APPS = {
+  "balkanero": {
+    "icon": "logo.png",
+    "desc": "Everything for the Balkans in one place: radio stations and music, maps and navigation, travel tips, flights, and travel documents.",
+    "shots": [
+      "Screenshot_20261208_182421.jpg",
+      "Screenshot_20261208_182442.jpg",
+      "Screenshot_20261208_182502.jpg",
+      "Screenshot_20261208_182522.jpg",
+      "Screenshot_20261208_182539.jpg",
+      "Screenshot_20261208_182555.jpg",
+      "Screenshot_20261208_182606.jpg"
+    ]
+  }
+};
+    const SOON = [
+  {
+    "name": "Car Scanner",
+    "icon": "dcs icon.png",
+    "desc": "Connect your phone to your car via an OBD adapter, read vehicle fault codes, and see what they mean.",
+    "shots": []
+  }
+];
+
+    let lbList = [], lbIdx = 0;
+    function openLb(list, idx) {
+      lbList = list; lbIdx = idx; updateLb();
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLb() { document.getElementById('lightbox').classList.remove('open'); }
+    function stepLb(dir) {
+      if (!lbList.length) return;
+      lbIdx = (lbIdx + dir + lbList.length) % lbList.length;
+      updateLb();
+    }
+    function updateLb() {
+      document.getElementById('lbImg').src = lbList[lbIdx];
+      document.getElementById('lbCount').textContent = (lbIdx + 1) + ' / ' + lbList.length;
+      const multi = lbList.length > 1 ? 'grid' : 'none';
+      document.getElementById('lbPrev').style.display = multi;
+      document.getElementById('lbNext').style.display = multi;
+    }
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowRight') stepLb(1);
+      if (e.key === 'ArrowLeft') stepLb(-1);
+    });
+
+    const renderShots = shots => {
+      const valid = (shots || []).filter(Boolean);
+      if (!valid.length) return '';
+      const encoded = JSON.stringify(valid).replace(/"/g, '&quot;');
+      return '<div class="shots">' + valid.map((src, i) =>
+        '<img src="' + esc(src) + '" alt="Screenshot ' + (i + 1) + '" loading="lazy" onclick="openLb(' + encoded + ', ' + i + ')">'
+      ).join('') + '</div>';
+    };
+
     async function getApks() {
       const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`);
-      if (!r.ok) throw new Error('GitHub API greška (' + r.status + ')');
+      if (!r.ok) throw new Error('GitHub API error (' + r.status + ')');
       const rel = await r.json(), out = [];
       for (const x of rel) {
         if (x.draft) continue;
@@ -555,66 +575,56 @@
     const sha = a => {
       const h = (a.digest || '').replace(/^sha256:/, '');
       return /^[a-f0-9]{64}$/i.test(h)
-        ? `<details class="sha"><summary>SHA-256 otisak</summary><code>${h}</code><button type="button" onclick="navigator.clipboard.writeText('${h}');this.textContent='Kopirano ✓'">Kopiraj</button></details>`
+        ? `<details class="sha"><summary>SHA-256 checksum</summary><code>${h}</code><button type="button" onclick="navigator.clipboard.writeText('${h}');this.textContent='Copied ✓'">Copy</button></details>`
         : '';
     };
-
-    const INFO = {
-      'balkanero': 'Sve za Balkan na jednom mestu: radio stanice i muzika, mape i navigacija, saveti za putovanja, letovi i dokumenti za put.'
-    };
-
-    const SOON = [
-      {
-        name: 'Car Scanner',
-        icon: 'dcs icon.png',
-        desc: 'Povežeš telefon sa autom preko OBD adaptera, pročitaš kodove grešaka vozila i vidiš šta znače.'
-      }
-    ];
 
     const soonHtml = () => SOON.map((x, idx) => `
       <div class="card coming" style="animation-delay:${(idx + 1) * 70}ms">
         <div class="card-top">
           <img class="icon-img" src="${esc(x.icon)}" alt="${esc(x.name)}">
           <div class="card-title">
-            <h3>${esc(x.name)} <span class="badge">USKORO</span></h3>
-            <span class="ver">U izradi</span>
+            <h3>${esc(x.name)} <span class="badge">SOON</span></h3>
+            <span class="ver">In development</span>
           </div>
         </div>
         <p class="desc">${esc(x.desc)}</p>
-        <div class="meta">
-          <span class="chip">Uskoro dostupno</span>
-        </div>
-        <span class="btn dis">Nije dostupno</span>
+        ${renderShots(x.shots)}
+        <div class="meta"><span class="chip">Coming soon</span></div>
+        <span class="btn dis">Not available yet</span>
       </div>`).join('');
 
     getApks().then(list => {
       const g = document.getElementById('grid');
       const apps = list.map(({ rel, a }, i) => {
         const name = rel.name || rel.tag_name;
-        const desc = INFO[Object.keys(INFO).find(k => name.toLowerCase().includes(k))] || (rel.body || '').replace(/[#*`>\r\n]+/g, ' ').trim().slice(0, 300);
+        const key = Object.keys(APPS).find(k => name.toLowerCase().includes(k));
+        const cfg = key ? APPS[key] : {};
+        const icon = cfg.icon || 'logo.png';
+        const desc = cfg.desc || (rel.body || '').replace(/[#*`>\r\n]+/g, ' ').trim().slice(0, 300);
         return `
           <div class="card" style="animation-delay:${i * 70}ms">
             <div class="card-top">
-              <img class="icon-img" src="logo.png" alt="${esc(name)}">
+              <img class="icon-img" src="${esc(icon)}" alt="${esc(name)}">
               <div class="card-title">
                 <h3>${esc(name)}</h3>
                 <span class="ver">${esc(rel.tag_name)}</span>
               </div>
             </div>
             <p class="desc">${esc(desc)}</p>
+            ${renderShots(cfg.shots)}
             <div class="meta">
               <span class="chip">${size(a.size)}</span>
-              <span class="chip">${new Date(a.updated_at).toLocaleDateString('sr-RS')}</span>
+              <span class="chip">${new Date(a.updated_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
             </div>
             ${sha(a)}
-            <a class="btn" href="${esc(a.browser_download_url)}">Preuzmi APK</a>
+            <a class="btn" href="${esc(a.browser_download_url)}">Download APK</a>
           </div>`;
       }).join('');
-
-      const empty = !list.length ? '<div class="empty">Još nema objavljenih aplikacija.</div>' : '';
+      const empty = !list.length ? '<div class="empty">No published apps yet.</div>' : '';
       g.innerHTML = apps + soonHtml() + empty;
     }).catch(e => {
-      document.getElementById('grid').innerHTML = '<div class="empty">Ne mogu da učitam aplikacije. ' + esc(e.message) + '</div>' + soonHtml();
+      document.getElementById('grid').innerHTML = '<div class="empty">Unable to load apps. ' + esc(e.message) + '</div>' + soonHtml();
     });
   </script>
 </body>
