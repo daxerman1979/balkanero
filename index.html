@@ -71,6 +71,16 @@
       0% { opacity: 0; transform: translateX(-18px) scale(0.92); }
       100% { opacity: 1; transform: translateX(0) scale(1); }
     }
+    .brand-logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 160px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 18px rgba(124, 92, 255, 0.35);
+      flex-shrink: 0;
+    }
     .dax-emblem {
       position: relative;
       width: 44px;
@@ -155,7 +165,7 @@
 
     .hero {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       animation: fadeUp 0.55s ease both;
     }
     .hero-pill {
@@ -203,6 +213,35 @@
       max-width: 520px;
       margin: 0 auto;
     }
+
+    /* Custom Headings */
+    .custom-headings {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .custom-h1 {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #ffffff, var(--b));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .custom-h2 {
+      font-size: clamp(17px, 3vw, 22px);
+      font-weight: 700;
+      color: var(--txt);
+      letter-spacing: -0.3px;
+    }
+    .custom-sub {
+      font-size: 14.5px;
+      color: var(--mut);
+      line-height: 1.5;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
@@ -499,6 +538,7 @@
     @media (max-width: 540px) {
       .wrap { padding: 18px 14px 36px; }
       nav { margin-bottom: 22px; }
+      .brand-logo-img { height: 38px; border-radius: 10px; }
       .dax-emblem { width: 38px; height: 38px; border-radius: 10px; }
       .brand-title { font-size: 16px; }
       .lang-btn { padding: 4px 6px; font-size: 10.5px; }
@@ -514,25 +554,7 @@
   <div class="bg-glow"></div>
   <div class="wrap">
     <nav>
-      <a href="./" class="brand" aria-label="DAX Apps">
-        <div class="dax-emblem">
-          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="daxGrad" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#7c5cff"/>
-                <stop offset="100%" stop-color="#00d4ff"/>
-              </linearGradient>
-            </defs>
-            <path d="M16 3L27.5 9.5V22.5L16 29L4.5 22.5V9.5L16 3Z" stroke="url(#daxGrad)" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M11 11.5L21 20.5M21 11.5L11 20.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="16" cy="16" r="2.6" fill="#00d4ff"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-title">DAX</span>
-          <span class="brand-sub" id="brandSub">Apps</span>
-        </div>
-      </a>
+      <a href="./" class="brand" aria-label="DAX"><img class="brand-logo-img" src="daxappslogo.jpeg" alt="DAX"></a>
 
       <div class="lang-bar" id="langBar" role="group" aria-label="Language">
         <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
@@ -553,9 +575,13 @@
       <p id="heroSub">Fast, free, and directly on your phone.</p>
     </section>
 
+    <div class="custom-headings" id="headingsAbove"></div>
+
     <div class="grid" id="grid">
       <div class="empty" id="loadingTxt">Loading applications…</div>
     </div>
+
+    <div class="custom-headings" id="headingsBelow"></div>
 
     <div class="official">
       <div class="sh">🛡️</div>
@@ -580,7 +606,6 @@
     const I18N = {
       en: {
         locale: 'en-US',
-        brandSub: 'Apps',
         pill: 'OFFICIAL APK HUB',
         h1: 'Download my <span class="grad">Android apps</span>',
         sub: 'Fast, free, and directly on your phone.',
@@ -600,7 +625,6 @@
       },
       sr: {
         locale: 'sr-RS',
-        brandSub: 'Aplikacije',
         pill: 'ZVANIČNI APK CENTAR',
         h1: 'Preuzmi moje <span class="grad">Android aplikacije</span>',
         sub: 'Brzo, besplatno i direktno na tvoj telefon.',
@@ -620,7 +644,6 @@
       },
       hr: {
         locale: 'hr-HR',
-        brandSub: 'Aplikacije',
         pill: 'SLUŽBENI APK CENTAR',
         h1: 'Preuzmi moje <span class="grad">Android aplikacije</span>',
         sub: 'Brzo, besplatno i izravno na tvoj telefon.',
@@ -640,7 +663,6 @@
       },
       bg: {
         locale: 'bg-BG',
-        brandSub: 'Приложения',
         pill: 'ОФИЦИАЛЕН APK ЦЕНТЪР',
         h1: 'Изтегли моите <span class="grad">Android приложения</span>',
         sub: 'Бързо, безплатно и директно на твоя телефон.',
@@ -660,7 +682,6 @@
       },
       sq: {
         locale: 'sq-AL',
-        brandSub: 'Aplikacione',
         pill: 'QENDRA ZYRTARE APK',
         h1: 'Shkarko <span class="grad">aplikacionet e mia Android</span>',
         sub: 'Shpejt, falas dhe direkt në telefonin tënd.',
@@ -680,7 +701,6 @@
       },
       ro: {
         locale: 'ro-RO',
-        brandSub: 'Aplicații',
         pill: 'CENTRU OFICIAL APK',
         h1: 'Descarcă <span class="grad">aplicațiile mele Android</span>',
         sub: 'Rapid, gratuit și direct pe telefonul tău.',
@@ -700,6 +720,7 @@
       }
     };
 
+    const HEADINGS = [];
     const APPS = {
   "balkanero": {
     "icon": "logo.png",
@@ -711,15 +732,7 @@
       "sq": "Gjithçka për Ballkanin në një vend: radio stacione dhe muzikë, koha e pritjes në pikat kufitare drejtpërdrejt, këshilla udhëtimi, fluturime dhe dokumente udhëtimi.",
       "ro": "Totul pentru Balcani într-un singur loc: posturi de radio și muzică, timpi de așteptare la punctele de trecere a frontierei în timp real, sfaturi de călătorie, zboruri și documente de călătorie."
     },
-    "shots": [
-      "1 (3).jpg",
-      "1 (4).jpg",
-      "1 (5).jpg",
-      "1 (1).jpg",
-      "1 (2).jpg",
-      "1 (1).png",
-      "1 (2).png"
-    ]
+    "shots": []
   }
 };
     const SOON = [
@@ -734,11 +747,7 @@
       "sq": "Lidhni telefonin me makinën përmes një përshtatësi OBD, lexoni kodet e gabimeve të automjetit dhe shihni se çfarë do të thonë.",
       "ro": "Conectează-ți telefonul la mașină printr-un adaptor OBD, citește codurile de eroare ale vehiculului și vezi ce înseamnă."
     },
-    "shots": [
-      "Screenshot_20261208_184348_One UI Home.jpg",
-      "Screenshot_20261208_184411.jpg",
-      "Screenshot_20261208_184416.jpg"
-    ]
+    "shots": []
   }
 ];
 
@@ -766,6 +775,26 @@
       if (typeof descObj === 'string') return descObj;
       return descObj[curLang] || descObj.en || Object.values(descObj).find(Boolean) || fallback;
     };
+
+    function renderCustomHeadings() {
+      const aboveEl = document.getElementById('headingsAbove');
+      const belowEl = document.getElementById('headingsBelow');
+      const makeHtml = items => items.map(h => {
+        const txt = getLocalizedDesc(h.text, '');
+        if (!txt) return '';
+        const alignStyle = 'text-align:' + (h.align || 'left');
+        if (h.size === 'h1') return '<h2 class="custom-h1" style="' + alignStyle + '">' + esc(txt) + '</h2>';
+        if (h.size === 'sub') return '<p class="custom-sub" style="' + alignStyle + '">' + esc(txt) + '</p>';
+        return '<h3 class="custom-h2" style="' + alignStyle + '">' + esc(txt) + '</h3>';
+      }).join('');
+
+      const aboveItems = HEADINGS.filter(h => (h.position || 'above') === 'above');
+      const belowItems = HEADINGS.filter(h => h.position === 'below');
+      aboveEl.innerHTML = makeHtml(aboveItems);
+      belowEl.innerHTML = makeHtml(belowItems);
+      aboveEl.style.display = aboveEl.innerHTML ? 'flex' : 'none';
+      belowEl.style.display = belowEl.innerHTML ? 'flex' : 'none';
+    }
 
     let lbList = [], lbIdx = 0;
     function openLb(list, idx) {
@@ -850,12 +879,13 @@
         btn.classList.toggle('active', btn.dataset.lang === curLang);
       });
 
-      document.getElementById('brandSub').textContent = t.brandSub;
       document.getElementById('heroPill').textContent = t.pill;
       document.getElementById('heroTitle').innerHTML = t.h1;
       document.getElementById('heroSub').textContent = t.sub;
       document.getElementById('officialTxt').innerHTML = t.official;
       document.getElementById('noteTxt').innerHTML = t.note;
+
+      renderCustomHeadings();
 
       const soonHtml = SOON.map((x, idx) => `
         <div class="card coming" style="animation-delay:${(idx + 1) * 70}ms">
