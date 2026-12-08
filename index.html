@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="sr"><head><meta charset="utf-8"><script>
+// Telefon -> mobile.html (računarska verzija: index.html?desktop=1)
+if(!/[?&]desktop=1/.test(location.search)&&(/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<=600)){location.replace('mobile.html')}
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>balkanero – preuzmi aplikaciju</title><link rel="icon" type="image/png" href="favicon.png"><style>:root{--bg:#0b0b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f2f3ff;--mut:#9ea0c4;--a:#7c5cff;--b:#00d4ff}
 *{box-sizing:border-box;margin:0}
 body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
