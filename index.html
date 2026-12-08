@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Preuzmi aplikaciju</title><style>:root{--bg:#0b0b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f2f3ff;--mut:#9ea0c4;--a:#7c5cff;--b:#00d4ff}
+<title>balkanero – preuzmi aplikaciju</title><link rel="icon" type="image/png" href="favicon.png"><style>:root{--bg:#0b0b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f2f3ff;--mut:#9ea0c4;--a:#7c5cff;--b:#00d4ff}
 *{box-sizing:border-box;margin:0}
 body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
 body::before,body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(120px);opacity:.35;z-index:-1}
@@ -46,16 +46,20 @@ input:focus,textarea:focus{border-color:var(--a)}
 .sha summary{cursor:pointer;user-select:none}
 .sha code{display:block;margin-top:8px;padding:8px 10px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;word-break:break-all;color:var(--txt);font-size:11px;line-height:1.5}
 .sha button{margin-top:6px;background:none;border:1px solid var(--line);color:var(--b);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:38px;height:38px;border-radius:10px}
+.hero-logo{width:132px;height:132px;border-radius:30px;margin-bottom:22px;box-shadow:0 18px 50px rgba(124,92,255,.45);animation:up .6s both}
+.icon-img{width:58px;height:58px;border-radius:16px;flex:none;box-shadow:0 8px 24px rgba(124,92,255,.4)}
 </style></head>
 <body><div class="wrap">
-<nav><div class="logo">APK<span>Hub</span></div></nav>
-<section class="hero"><h1>Preuzmi moje <span class="grad">Android aplikacije</span></h1>
+<nav><div class="logo"><img src="logo.png" alt="balkanero"><span>balkanero</span></div></nav>
+<section class="hero"><img class="hero-logo" src="logo.png" alt="balkanero"><h1>Preuzmi moje <span class="grad">Android aplikacije</span></h1>
 <p>Brzo, besplatno i direktno na tvoj telefon.</p></section>
 <div class="grid" id="grid"><div class="empty">Učitavanje…</div></div>
 <p class="note">📲 Nakon preuzimanja otvori fajl i dozvoli „Instalaciju iz nepoznatih izvora“ kad te telefon pita.</p>
 </div>
 <script>
-const OWNER='daxerman1979', REPO='balkanero'; // <-- PROMENI OVO
+const OWNER='daxerman1979', REPO='balkanero';
 const size=b=>b>1e9?(b/1e9).toFixed(2)+' GB':(b/1e6).toFixed(1)+' MB';
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function getApks(){
@@ -77,7 +81,7 @@ getApks().then(list=>{
     const name=rel.name||rel.tag_name;
     const desc=(rel.body||'').replace(/[#*`>\r\n]+/g,' ').trim().slice(0,160);
     return `<div class="card" style="animation-delay:${i*70}ms">
-    <div class="top"><div class="icon" style="background:linear-gradient(135deg,${c[0]},${c[1]})">${esc(name[0]||'A').toUpperCase()}</div>
+    <div class="top"><img class="icon-img" src="logo.png" alt="">
     <div><h3>${esc(name)}</h3><div class="ver">${esc(rel.tag_name)}</div></div></div>
     <p class="desc">${esc(desc)}</p>
     <div class="meta"><span class="chip">${size(a.size)}</span><span class="chip">${new Date(a.updated_at).toLocaleDateString('sr-RS')}</span></div>
