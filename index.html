@@ -50,13 +50,57 @@ input:focus,textarea:focus{border-color:var(--a)}
 .logo img{width:38px;height:38px;border-radius:10px}
 .hero-logo{width:132px;height:132px;border-radius:30px;margin-bottom:22px;box-shadow:0 18px 50px rgba(124,92,255,.45);animation:up .6s both}
 .icon-img{width:58px;height:58px;border-radius:16px;flex:none;box-shadow:0 8px 24px rgba(124,92,255,.4)}
+.official{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,rgba(0,195,137,.14),rgba(0,212,255,.08));border:1px solid rgba(0,195,137,.45);border-radius:20px;padding:18px 20px;margin:0 0 32px;animation:up .6s both}
+.official .sh{font-size:30px;line-height:1;flex:none}
+.official b{display:block;font-size:16px;margin-bottom:6px;color:#4be3a0}
+.official p{font-size:14px;line-height:1.55;color:var(--txt);opacity:.9}
+.official code{background:rgba(0,0,0,.35);padding:2px 7px;border-radius:7px;font-size:13px;word-break:break-all;color:#fff}
+.official .no{color:#ff9aa6;font-weight:600}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+img{max-width:100%}
+@media(max-width:600px){
+ .wrap{padding:18px 14px 44px}
+ nav{margin-bottom:26px}
+ .logo{font-size:18px}.logo img{width:34px;height:34px}
+ .hero{margin-bottom:26px}
+ .hero-logo{width:104px;height:104px;border-radius:24px;margin-bottom:16px}
+ .hero h1{letter-spacing:-1px}
+ .hero p{font-size:15px}
+ .official{padding:14px;gap:12px;margin-bottom:22px}
+ .official .sh{font-size:24px}
+ .card{padding:18px;border-radius:20px}
+ .card:hover{transform:none}
+ .btn{padding:16px;font-size:16px}
+ .row{flex-wrap:wrap}
+ .panel{padding:18px}
+}
+.official{padding:10px 14px;gap:10px;margin:22px 0 0;border-radius:14px;align-items:center}
+.official .sh{font-size:18px}
+.official p{font-size:12.5px;line-height:1.5;margin:0}
+.official p b{display:inline;font-size:12.5px;color:#4be3a0;margin:0}
+.official code{font-size:11.5px;padding:1px 5px}
+.note{margin-top:18px;font-size:12px}
+@media(max-width:600px){.official{padding:10px 12px;margin-top:18px}}
+.soon{display:flex;gap:14px;align-items:center;margin-top:18px;padding:16px 18px;border:1px dashed rgba(255,255,255,.28);border-radius:20px;background:rgba(255,255,255,.03)}
+.soon-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;flex:none;background:linear-gradient(135deg,#f7b733,#fc4a1a);opacity:.9}
+.soon h3{font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.soon p{font-size:13px;line-height:1.5;color:var(--mut)}
+.badge{font-size:10px;font-weight:800;letter-spacing:.8px;padding:3px 8px;border-radius:99px;background:rgba(0,212,255,.15);color:var(--b);border:1px solid rgba(0,212,255,.4)}
+.official code{white-space:nowrap}
+.desc{min-height:0}
+@media(max-width:600px){.soon{padding:14px;gap:12px}.soon-ic{width:44px;height:44px;font-size:22px}}
 </style></head>
 <body><div class="wrap">
 <nav><div class="logo"><img src="logo.png" alt="balkanero"><span>balkanero</span></div></nav>
 <section class="hero"><img class="hero-logo" src="logo.png" alt="balkanero"><h1>Preuzmi moje <span class="grad">Android aplikacije</span></h1>
 <p>Brzo, besplatno i direktno na tvoj telefon.</p></section>
 <div class="grid" id="grid"><div class="empty">Učitavanje…</div></div>
-<p class="note">📲 Nakon preuzimanja otvori fajl i dozvoli „Instalaciju iz nepoznatih izvora“ kad te telefon pita.</p>
+<div class="soon"><div class="soon-ic">🚗</div><div>
+<h3>Car Scanner <span class="badge">USKORO</span></h3>
+<p>U izradi je aplikacija za čitanje grešaka vozila preko OBD adaptera. Povežeš telefon sa autom, vidiš šifre kvarova i šta znače.</p></div></div>
+<div class="official"><div class="sh">🛡️</div><div>
+<p><b>Original je samo sa ove stranice</b> (<code>daxerman1979.github.io</code>). <span class="no">Ne skidaj APK sa drugih sajtova, grupa ili iz poruka – može biti izmenjen i opasan.</span></p></div></div>
+<p class="note">📲 Nakon preuzimanja otvori fajl i dozvoli „Instalaciju iz nepoznatih izvora“ kad te telefon pita.<br>🔐 Želiš da proveriš fajl? Uporedi SHA-256 otisak na kartici sa otiskom fajla koji si skinuo. Ako se ne poklapa, nemoj ga instalirati.</p>
 </div>
 <script>
 const OWNER='daxerman1979', REPO='balkanero';
@@ -73,13 +117,17 @@ async function getApks(){
 
 const sha=a=>{const h=(a.digest||'').replace(/^sha256:/,'');
   return /^[a-f0-9]{64}$/i.test(h)?`<details class="sha"><summary>SHA-256 otisak</summary><code>${h}</code><button onclick="navigator.clipboard.writeText('${h}');this.textContent='Kopirano ✓'">Kopiraj</button></details>`:''};
+// Opisi aplikacija (ključ = naziv Release-a malim slovima). Ako ga nema, uzima se opis iz Release-a.
+const INFO={
+  'balkanero':'Sve za Balkan na jednom mestu: radio stanice i muzika, mape i navigacija, saveti za putovanja, letovi i dokumenti za put.'
+};
 const colors=[['#7c5cff','#00d4ff'],['#ff5c8a','#ff9a5c'],['#00c389','#00d4ff'],['#f7b733','#fc4a1a']];
 getApks().then(list=>{
   const g=document.getElementById('grid');
   if(!list.length){g.innerHTML='<div class="empty">Još nema objavljenih aplikacija.</div>';return}
   g.innerHTML=list.map(({rel,a},i)=>{const c=colors[i%colors.length];
     const name=rel.name||rel.tag_name;
-    const desc=(rel.body||'').replace(/[#*`>\r\n]+/g,' ').trim().slice(0,160);
+    const desc=INFO[name.toLowerCase()]||(rel.body||'').replace(/[#*`>\r\n]+/g,' ').trim().slice(0,300);
     return `<div class="card" style="animation-delay:${i*70}ms">
     <div class="top"><img class="icon-img" src="logo.png" alt="">
     <div><h3>${esc(name)}</h3><div class="ver">${esc(rel.tag_name)}</div></div></div>
