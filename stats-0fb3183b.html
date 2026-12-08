@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Statistika</title><style>:root{--bg:#0b0b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f2f3ff;--mut:#9ea0c4;--a:#7c5cff;--b:#00d4ff}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(120px);opacity:.35;z-index:-1}
+body::before{background:var(--a);top:-160px;left:-120px}
+body::after{background:var(--b);bottom:-200px;right:-140px;opacity:.25}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px}.logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+nav a{color:var(--mut);text-decoration:none;font-size:14px}
+.hero{text-align:center;margin-bottom:48px}
+.hero h1{font-size:clamp(34px,7vw,60px);line-height:1.05;letter-spacing:-2px;font-weight:800}
+.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin-top:14px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(14px);transition:transform .25s,border-color .25s;animation:up .5s both}
+.card:hover{transform:translateY(-5px);border-color:rgba(124,92,255,.6)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff;flex:none;box-shadow:0 8px 24px rgba(124,92,255,.4)}
+.card h3{font-size:18px;letter-spacing:-.3px}
+.ver{font-size:12px;color:var(--b);font-weight:600}
+.desc{color:var(--mut);font-size:14px;line-height:1.5;min-height:42px;margin-bottom:16px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{font-size:12px;color:var(--mut);border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;cursor:pointer;color:#fff;font-weight:700;font-size:15px;padding:14px;border-radius:14px;background:linear-gradient(90deg,var(--a),var(--b));transition:filter .2s,transform .1s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.98)}
+.empty{text-align:center;color:var(--mut);padding:60px 0}
+.note{margin-top:40px;text-align:center;color:var(--mut);font-size:13px;line-height:1.6}
+/* admin */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:24px;backdrop-filter:blur(14px)}
+.panel h2{font-size:18px;margin-bottom:16px}
+input,textarea{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--txt);padding:12px 14px;border-radius:12px;font:inherit;margin-bottom:12px;outline:none}
+input:focus,textarea:focus{border-color:var(--a)}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:34px 16px;text-align:center;color:var(--mut);cursor:pointer;margin-bottom:14px;transition:.2s}
+.drop.on,.drop:hover{border-color:var(--b);background:rgba(0,212,255,.06);color:var(--txt)}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:14px;display:none}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .15s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.row small{color:var(--mut)}
+.del{background:rgba(255,80,100,.15);color:#ff7a8a;border:0;padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+#msg{font-size:14px;margin-top:10px;min-height:20px}
+</style></head>
+<body><div class="wrap"><nav><div class="logo">APK<span>Hub</span> · Statistika</div></nav>
+<div class="panel"><h2>Ukupno preuzimanja: <span class="grad" id="total">…</span></h2><div id="list">Učitavanje…</div></div>
+</div><script>
+const OWNER='TVOJ_NALOG', REPO='TVOJ_REPO'; // <-- PROMENI OVO
+const size=b=>b>1e9?(b/1e9).toFixed(2)+' GB':(b/1e6).toFixed(1)+' MB';
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function getApks(){
+  const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`);
+  if(!r.ok) throw new Error('GitHub API greška ('+r.status+')');
+  const rel=await r.json(), out=[];
+  for(const x of rel){ if(x.draft) continue;
+    for(const a of x.assets||[]) if(/\.apk$/i.test(a.name)) out.push({rel:x,a});}
+  return out;
+}
+
+getApks().then(list=>{
+  document.getElementById('total').textContent=list.reduce((s,x)=>s+x.a.download_count,0);
+  document.getElementById('list').innerHTML=list.map(({rel,a})=>`<div class="row"><div><b>${esc(rel.name||rel.tag_name)}</b> ${esc(rel.tag_name)}<br><small>${esc(a.name)} · ${size(a.size)}</small></div><b style="font-size:22px">⬇ ${a.download_count}</b></div>`).join('')||'<small>Nema APK fajlova.</small>';
+}).catch(e=>document.getElementById('list').textContent=e.message);
+</script></body></html>
