@@ -253,30 +253,68 @@
       margin-bottom: 14px;
       flex-grow: 1;
     }
+
+    /* Animated Gallery Strip */
     .shots {
       display: flex;
       gap: 10px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding: 4px 2px 8px;
       margin-bottom: 14px;
-      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
       scrollbar-width: thin;
       scrollbar-color: rgba(124, 92, 255, 0.5) transparent;
+      mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
     }
     .shots::-webkit-scrollbar { height: 5px; }
     .shots::-webkit-scrollbar-thumb { background: rgba(124, 92, 255, 0.5); border-radius: 99px; }
-    .shots img {
-      height: 148px;
-      width: auto;
-      border-radius: 12px;
+    .shot-item {
+      position: relative;
+      height: 152px;
+      border-radius: 13px;
       border: 1px solid var(--card-border);
-      object-fit: cover;
+      overflow: hidden;
       flex-shrink: 0;
-      scroll-snap-align: start;
       cursor: zoom-in;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      opacity: 0;
+      animation: shotReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
-    .shots img:hover { transform: scale(1.03); border-color: var(--b); }
+    @keyframes shotReveal {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .shot-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.32) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.6s ease;
+      pointer-events: none;
+    }
+    .shot-item:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: var(--b);
+      box-shadow: 0 10px 24px rgba(0, 212, 255, 0.28);
+    }
+    .shot-item:hover::after {
+      transform: translateX(120%);
+    }
+    .shot-item img {
+      height: 100%;
+      width: auto;
+      display: block;
+      object-fit: cover;
+    }
+
     .meta {
       display: flex;
       gap: 8px;
@@ -375,26 +413,43 @@
       font-size: 12.5px;
       line-height: 1.6;
     }
+
+    /* Animated Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
       background: rgba(5, 5, 14, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
     }
-    .lightbox.open { display: flex; }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
     .lightbox img {
       max-width: 92vw;
       max-height: 85vh;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
       object-fit: contain;
+      transform: scale(0.92);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .lightbox.open img {
+      transform: scale(1);
+    }
+    .lightbox img.switching {
+      opacity: 0.25;
+      transform: scale(0.95);
     }
     .lb-close, .lb-prev, .lb-next {
       position: fixed;
@@ -408,8 +463,10 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: background 0.2s, transform 0.15s;
     }
     .lb-close:hover, .lb-prev:hover, .lb-next:hover { background: rgba(124, 92, 255, 0.65); }
+    .lb-close:active, .lb-prev:active, .lb-next:active { transform: scale(0.92); }
     .lb-close { top: 18px; right: 18px; }
     .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
     .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
@@ -432,7 +489,7 @@
       .hero { margin-bottom: 24px; }
       .card { padding: 16px; border-radius: 18px; }
       .icon-img { width: 48px; height: 48px; border-radius: 13px; }
-      .shots img { height: 132px; }
+      .shot-item { height: 136px; }
       .official { padding: 13px 14px; }
     }
   </style>
@@ -527,17 +584,26 @@
 
     let lbList = [], lbIdx = 0;
     function openLb(list, idx) {
-      lbList = list; lbIdx = idx; updateLb();
+      lbList = list; lbIdx = idx;
+      const img = document.getElementById('lbImg');
+      img.classList.remove('switching');
+      img.src = lbList[lbIdx];
+      updateLbMeta();
       document.getElementById('lightbox').classList.add('open');
     }
     function closeLb() { document.getElementById('lightbox').classList.remove('open'); }
     function stepLb(dir) {
       if (!lbList.length) return;
       lbIdx = (lbIdx + dir + lbList.length) % lbList.length;
-      updateLb();
+      const img = document.getElementById('lbImg');
+      img.classList.add('switching');
+      setTimeout(() => {
+        img.src = lbList[lbIdx];
+        img.classList.remove('switching');
+        updateLbMeta();
+      }, 140);
     }
-    function updateLb() {
-      document.getElementById('lbImg').src = lbList[lbIdx];
+    function updateLbMeta() {
       document.getElementById('lbCount').textContent = (lbIdx + 1) + ' / ' + lbList.length;
       const multi = lbList.length > 1 ? 'grid' : 'none';
       document.getElementById('lbPrev').style.display = multi;
@@ -555,9 +621,28 @@
       if (!valid.length) return '';
       const encoded = JSON.stringify(valid).replace(/"/g, '&quot;');
       return '<div class="shots">' + valid.map((src, i) =>
-        '<img src="' + esc(src) + '" alt="Screenshot ' + (i + 1) + '" loading="lazy" onclick="openLb(' + encoded + ', ' + i + ')">'
+        '<div class="shot-item" style="animation-delay:' + (i * 95 + 120) + 'ms" onclick="openLb(' + encoded + ', ' + i + ')">' +
+        '<img src="' + esc(src) + '" alt="Screenshot ' + (i + 1) + '" loading="lazy"></div>'
       ).join('') + '</div>';
     };
+
+    // Gentle auto-scroll animation for screenshot strips (pauses on hover/touch)
+    function initGalleryAutoScroll() {
+      document.querySelectorAll('.shots').forEach(strip => {
+        if (strip.scrollWidth <= strip.clientWidth) return;
+        let paused = false, dir = 1;
+        strip.addEventListener('mouseenter', () => paused = true);
+        strip.addEventListener('mouseleave', () => paused = false);
+        strip.addEventListener('touchstart', () => paused = true, { passive: true });
+        setInterval(() => {
+          if (paused) return;
+          const max = strip.scrollWidth - strip.clientWidth;
+          if (strip.scrollLeft >= max - 2) dir = -1;
+          else if (strip.scrollLeft <= 2) dir = 1;
+          strip.scrollBy({ left: dir * 110, behavior: 'smooth' });
+        }, 2600);
+      });
+    }
 
     async function getApks() {
       const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`);
@@ -623,8 +708,10 @@
       }).join('');
       const empty = !list.length ? '<div class="empty">No published apps yet.</div>' : '';
       g.innerHTML = apps + soonHtml() + empty;
+      initGalleryAutoScroll();
     }).catch(e => {
       document.getElementById('grid').innerHTML = '<div class="empty">Unable to load apps. ' + esc(e.message) + '</div>' + soonHtml();
+      initGalleryAutoScroll();
     });
   </script>
 </body>
